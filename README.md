@@ -48,3 +48,4 @@ Open [http://localhost:3000](http://localhost:3000) to view the hero section.
 - 🎨 Elegant typography and spacing
 - ⚡ Smooth scroll-based interactions
 # jeskojets-2
+# jeskojets-2
