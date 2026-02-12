@@ -1,0 +1,16 @@
+<!-- Placeholder for left hand - Replace with actual image -->
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="transparent"/>
+  <text x="400" y="300" text-anchor="middle" font-size="24" fill="#666" font-family="Arial">
+    Left Hand Placeholder
+  </text>
+  <text x="400" y="340" text-anchor="middle" font-size="16" fill="#999" font-family="Arial">
+    Replace with left-hand.webp
+  </text>
+  <!-- Simplified hand outline pointing right -->
+  <path d="M 200 300 Q 250 280 300 300 L 320 290 L 340 300 L 360 285 L 380 300 L 400 280 L 420 300 Q 450 320 420 350 L 380 380 Q 350 400 300 380 L 250 360 Q 200 340 200 300 Z" 
+        fill="#1a1a2e" opacity="0.3" stroke="#2a2a4e" stroke-width="2"/>
+  <!-- Suit sleeve -->
+  <rect x="150" y="320" width="100" height="200" rx="10" fill="#1a1a3e" opacity="0.4"/>
+  <rect x="150" y="320" width="100" height="30" fill="#ffffff" opacity="0.3"/>
+</svg>
