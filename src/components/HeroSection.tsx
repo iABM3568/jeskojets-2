@@ -17,19 +17,15 @@ export default function HeroSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Initial state - hands are visible on either side
+      // Initial state - hands full-size and visible at edges
       gsap.set(leftHandRef.current, {
-        x: -20,
-        y: 0,
+        scale: 1, // Start full-size
         opacity: 1,
-        scale: 1,
       });
 
       gsap.set(rightHandRef.current, {
-        x: 20,
-        y: 0,
+        scale: 1, // Start full-size
         opacity: 1,
-        scale: 1,
       });
 
       // Initial spark state - hidden
@@ -67,24 +63,26 @@ export default function HeroSection() {
         },
       });
 
-      // Main luxury 4-phase timeline
+      // Main animation timeline - hands scale up
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: '+=2000', // Extended scroll range for luxury pacing
+          end: '+=2000', // Extended scroll range
           scrub: true,
           pin: true,
         },
       });
 
       // ═══════════════════════════════════════════════════════
-      // Phase 1: Hands Approach (0% → 40%)
+      // Phase 1: Hands Zoom In & Approach (0% → 80%)
+      // Hands scale UP and move INWARD simultaneously
       // ═══════════════════════════════════════════════════════
       tl.to(
         leftHandRef.current,
         {
-          x: 220, // Reduced from 300 to prevent overlap
+          scale: 1.5, // Scale up from 1 to 1.5 (zoom effect)
+          x: '15vw', // Move inward toward center (reduced to prevent overlap)
           ease: 'none',
         },
         0
@@ -92,19 +90,16 @@ export default function HeroSection() {
         .to(
           rightHandRef.current,
           {
-            x: -220, // Reduced from 300 to prevent overlap
+            scale: 1.5, // Scale up from 1 to 1.5 (zoom effect)
+            x: '-15vw', // Move inward toward center (reduced to prevent overlap)
             ease: 'none',
           },
           0
         )
 
         // ═══════════════════════════════════════════════════════
-        // Phase 2: Hands Stop (40% → 50%)
-        // No animation - hands hold position for anticipation
-        // ═══════════════════════════════════════════════════════
-
-        // ═══════════════════════════════════════════════════════
-        // Phase 3: Spark Ignites (50% → 65%)
+        // Phase 2: Spark Ignites (50% → 55%)
+        // Spark appears AS SOON AS fingers come near
         // ═══════════════════════════════════════════════════════
         .to(
           sparkRef.current,
@@ -112,33 +107,33 @@ export default function HeroSection() {
             opacity: 1,
             scale: 1,
             ease: 'power2.out',
-            duration: 0.15,
+            duration: 0.03,
           },
           0.5
         )
 
         // ═══════════════════════════════════════════════════════
-        // Phase 4: Spark Expands & White Takeover (65% → 100%)
+        // Phase 3: Spark Expands RAPIDLY from center (60% → 100%)
         // ═══════════════════════════════════════════════════════
 
-        // Spark expands with blur (65% → 75%)
+        // Spark expands RAPIDLY with blur (60% → 75%)
         .to(
           sparkRef.current,
           {
-            scale: 40,
-            filter: 'blur(20px)',
-            ease: 'power3.in',
-            duration: 0.1,
+            scale: 50,
+            filter: 'blur(30px)',
+            ease: 'power2.in',
+            duration: 0.15,
           },
-          0.65
+          0.6
         )
 
-        // White screen fades in (75% → 100%)
+        // White screen RAPID takeover from center (75% → 100%)
         .to(
           whiteScreenRef.current,
           {
             opacity: 1,
-            ease: 'none',
+            ease: 'power1.in',
             duration: 0.25,
           },
           0.75
@@ -163,11 +158,14 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(212,175,55,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(212,175,55,0.03)_1px,transparent_1px)] bg-[size:100px_100px]" />
       </div>
 
-      {/* White screen overlay - fixed position for takeover */}
+      {/* White screen overlay - radial expansion from center */}
       <div
         ref={whiteScreenRef}
         className="fixed inset-0 bg-white z-50 pointer-events-none"
-        style={{ willChange: 'opacity' }}
+        style={{
+          willChange: 'opacity',
+          background: 'radial-gradient(circle at center, white 0%, white 100%)'
+        }}
       />
 
       {/* Content container */}
@@ -192,8 +190,8 @@ export default function HeroSection() {
           {/* Left hand */}
           <div
             ref={leftHandRef}
-            className="absolute left-0 top-[40%] -translate-y-1/2 w-[800px] h-[600px] pointer-events-none"
-            style={{ willChange: 'transform' }}
+            className="absolute top-[40%] -translate-y-1/2 w-[800px] h-[600px] pointer-events-none z-[2]"
+            style={{ left: '5%', willChange: 'transform' }}
           >
             <Image
               src="/assets/left-hand-1.webp"
@@ -204,10 +202,10 @@ export default function HeroSection() {
             />
           </div>
 
-          {/* Spark effect - centered between hands */}
+          {/* Spark effect - positioned between fingertips */}
           <div
             ref={sparkRef}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 pointer-events-none z-30"
+            className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-40 h-40 pointer-events-none z-30"
             style={{ willChange: 'transform, opacity, filter' }}
           >
             <Image
@@ -222,8 +220,8 @@ export default function HeroSection() {
           {/* Right hand */}
           <div
             ref={rightHandRef}
-            className="absolute right-0 top-[40%] -translate-y-1/2 w-[800px] h-[600px] pointer-events-none"
-            style={{ willChange: 'transform' }}
+            className="absolute top-[40%] -translate-y-1/2 w-[800px] h-[600px] pointer-events-none z-[2]"
+            style={{ right: '5%', willChange: 'transform' }}
           >
             <Image
               src="/assets/right-hand-1.webp"
